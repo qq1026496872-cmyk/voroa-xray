@@ -3,8 +3,9 @@
 # Build: docker build -t fleet:latest .
 # Run:   docker run -e PROTOCOL=vless-ws -e UUID=... -e WS_PATH=... -e PORT=8000 -p 8000:8000 fleet:latest
 FROM debian:bookworm-slim
-RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl unzip \
+RUN mkdir -p /app \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl unzip xz-utils \
  && rm -rf /var/lib/apt/lists/*
 # xray-core (pinned; bump XRAY_VERSION to upgrade)
 ARG XRAY_VERSION=25.12.8
